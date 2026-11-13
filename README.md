@@ -18,3 +18,4 @@ If you find this interesting you'll likely enjoy my book [Heavy Wizardry 101](ht
 [Part 1](ch20-process_vm-01.md)
 [Part 2](ch20-process_vm-02.md)
 [Part 3](ch20-process_vm-03.md)
+[Part 4](ch20-process_vm-04.md)
