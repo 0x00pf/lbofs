@@ -50,7 +50,11 @@ Now let’s continue with the code to locate code caves. As I said, I’m assumi
   printf ("Injecting code in code cave at %p\n", addr);
 ```
 
-The code just reads the target memory, text segment, in one go using `process_vm_readv`. Then it looks for any sequence of zeros big enough to contain the payload that will be injected (our backdoor). From this point on, the rest of the program is the same, but instead of copying the payload in a specific part of `main` or over an existing function, we’re now copying it in an unused area, leaving the original program untouched.
+The code just reads the target memory, text segment, in one go using `process_vm_readv`. Then it looks for any sequence of zeros big enough to contain the payload that will be injected (our backdoor). 
+
+> Note: In the code above I've omitted the error checking code. Note that `process_vm_readv` may return an error, indicated by the return value -1, but it can also return a partial read, which for our use case shall be considered a fail. Also note that I'm assuming that any sequence of zeros in the text segment is unused space. Even if that is usually the case, the right way to do this is to find the code cave analyzing the ELF program headers. In this case I wanted to show the usage of `process_vm_readv` and keep the code simpler. For real applications keep this note in mind.
+
+From this point on, the rest of the program is the same, but instead of copying the payload in a specific part of `main` or over an existing function, we’re now copying it in an unused area, leaving the original program untouched.
 
 ```C
   if ((v = ptrace (PTRACE_PEEKTEXT, pid, regs.rip, 0)) < 0)  DIE ("PTRACE_PEEKTEXT:");
