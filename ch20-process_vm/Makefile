@@ -1,5 +1,5 @@
 BINARIES= proc_mem process_vm1  process_vm2  process_vm3  process_vm4 process_vm5 process_vm6\
-	  dlopen1 read_procmap game dump1 dump2 dump3 dump4 trainer1
+	  dlopen1 dlopen_inject read_procmap game dump1 dump2 dump3 dump4 trainer1 pass
 
 all:$(BINARIES) backdoor.bin libtest.so libevil.so
 
