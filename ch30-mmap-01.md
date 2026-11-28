@@ -221,11 +221,11 @@ The original map (remember, this is the output of `/proc/PID/maps`), before doin
 
 Pretty standard mapping. From now on, I won’t show the `libc`, `ld-linux`, `[heap]`, `[stack]`, `[vvar]`, and `[vdso]` entries to keep the output short, unless it’s relevant for the topic under discussion. Let’s press Enter and let the program execute the `mmap` system call. The map is now different.
 
-    559ba8b12000-559ba8b13000 r--p 00000000 fd:01 49676469                   /opt/work/projects/syscalls/mmap/mmap2
-    559ba8b13000-559ba8b14000 r-xp 00001000 fd:01 49676469                   /opt/work/projects/syscalls/mmap/mmap2
-    559ba8b14000-559ba8b15000 r--p 00002000 fd:01 49676469                   /opt/work/projects/syscalls/mmap/mmap2
-    559ba8b15000-559ba8b16000 r--p 00002000 fd:01 49676469                   /opt/work/projects/syscalls/mmap/mmap2
-    559ba8b16000-559ba8b17000 rw-p 00003000 fd:01 49676469                   /opt/work/projects/syscalls/mmap/mmap2
+    559ba8b12000-559ba8b13000 r--p 00000000 fd:01 49676469   /opt/syscalls/mmap/mmap2
+    559ba8b13000-559ba8b14000 r-xp 00001000 fd:01 49676469   /opt/syscalls/mmap/mmap2
+    559ba8b14000-559ba8b15000 r--p 00002000 fd:01 49676469   /opt/syscalls/mmap/mmap2
+    559ba8b15000-559ba8b16000 r--p 00002000 fd:01 49676469   /opt/syscalls/mmap/mmap2
+    559ba8b16000-559ba8b17000 rw-p 00003000 fd:01 49676469   /opt/syscalls/mmap/mmap2
     7f7a2177f000-7f7a21782000 rw-p 00000000 00:00 0
     7f7a21969000-7f7a21976000 rw-p 00000000 00:00 0
     7f7a21993000-7f7a21994000 rwxp 00000000 00:00 0  <======================
@@ -312,22 +312,22 @@ I added a `getchar` call before calling the `cos` function so you can print the 
 However, if you dump the memory map after and before the call to `mprotect`, you will see something like this:
 
     $ cat /proc/2829463/maps | grep xp
-    55a305d3f000-55a305d40000 r-xp 00001000 fd:01 49676483                   /opt/work/projects/syscalls/mmap/mmap-manip01
-    7fdeef02f000-7fdeef0ac000 r-xp 00011000 fd:01 50080082                   /usr/lib/x86_64-linux-gnu/libm.so.6
-    7fdeef139000-7fdeef29c000 r-xp 00028000 fd:01 50080079                   /usr/lib/x86_64-linux-gnu/libc.so.6
-    7fdeef329000-7fdeef32b000 r-xp 00000000 00:00 0                          [vdso]
-    7fdeef32c000-7fdeef354000 r-xp 00001000 fd:01 50080073                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+    55a305d3f000-55a305d40000 r-xp 00001000 fd:01 49676483    /opt/syscalls/mmap/mmap-manip01
+    7fdeef02f000-7fdeef0ac000 r-xp 00011000 fd:01 50080082    /usr/lib/x86_64-linux-gnu/libm.so.6
+    7fdeef139000-7fdeef29c000 r-xp 00028000 fd:01 50080079    /usr/lib/x86_64-linux-gnu/libc.so.6
+    7fdeef329000-7fdeef32b000 r-xp 00000000 00:00 0           [vdso]
+    7fdeef32c000-7fdeef354000 r-xp 00001000 fd:01 50080073    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
 
 After pressing Enter again to run `mprotect`, you’ll see:
 
     $ cat /proc/2829463/maps | grep xp
-    55a305d3f000-55a305d40000 r-xp 00001000 fd:01 49676483                   /opt/work/projects/syscalls/mmap/mmap-manip01
-    7fdeef02f000-7fdeef09f000 r-xp 00011000 fd:01 50080082                   /usr/lib/x86_64-linux-gnu/libm.so.6
-    7fdeef09f000-7fdeef0a0000 r-xp 00081000 fd:01 50080082                   /usr/lib/x86_64-linux-gnu/libm.so.6
-    7fdeef0a0000-7fdeef0ac000 r-xp 00082000 fd:01 50080082                   /usr/lib/x86_64-linux-gnu/libm.so.6
-    7fdeef139000-7fdeef29c000 r-xp 00028000 fd:01 50080079                   /usr/lib/x86_64-linux-gnu/libc.so.6
-    7fdeef329000-7fdeef32b000 r-xp 00000000 00:00 0                          [vdso]
-    7fdeef32c000-7fdeef354000 r-xp 00001000 fd:01 50080073                   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+    55a305d3f000-55a305d40000 r-xp 00001000 fd:01 49676483    /opt/syscalls/mmap/mmap-manip01
+    7fdeef02f000-7fdeef09f000 r-xp 00011000 fd:01 50080082    /usr/lib/x86_64-linux-gnu/libm.so.6
+    7fdeef09f000-7fdeef0a0000 r-xp 00081000 fd:01 50080082    /usr/lib/x86_64-linux-gnu/libm.so.6
+    7fdeef0a0000-7fdeef0ac000 r-xp 00082000 fd:01 50080082    /usr/lib/x86_64-linux-gnu/libm.so.6
+    7fdeef139000-7fdeef29c000 r-xp 00028000 fd:01 50080079    /usr/lib/x86_64-linux-gnu/libc.so.6
+    7fdeef329000-7fdeef32b000 r-xp 00000000 00:00 0           [vdso]
+    7fdeef32c000-7fdeef354000 r-xp 00001000 fd:01 50080073    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
 
 What is happening is that the kernel is splitting the VMA containing the `cos` function, because we're changing the permissions for only one page. The `cos` function in my previous example was located at `0x7fdeef09ff50`, somewhere in the middle of the first VMA associated to the `libm`. However, that first VMA of the library extends through quite some pages, from `0x2f000` to `0xac000`. Taking into account that each page is `0x1000`, that memory range takes 125 pages. When we modify the `cos` page, which is located at `0x7fdeef09f000` (getting rid of the ASLR base address), that page is somehow in the middle of the VMA. In this case, the kernel splits the VMA into three parts: the initial part of the VMA remains the same, the page in between gets its own VMA because we have changed permissions, and the rest of pages after the modified page also remains the same. We’ll use this behavior later in the chapter to manipulate the process memory map. Let’s look at the addresses of the second dump of the memory map:
 
