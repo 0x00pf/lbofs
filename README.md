@@ -22,3 +22,4 @@ If you find this interesting you'll likely enjoy my book [Heavy Wizardry 101](ht
 [Part 5](ch20-process_vm-05.md)
 03. Mapping and Obfuscation `mmap/mprotect` ||
 [Part 1](ch30-mmap-01.md)
+[Part 2](ch30-mmap-02.md)
